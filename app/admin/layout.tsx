@@ -46,31 +46,42 @@ const navSections = [
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { isLoggedIn, userRole, userName, userEmail, logout } = useAuth();
+  const { isLoggedIn, userRole, userName, userEmail, logout, isLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  // const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
   // Admin Guard check
   useEffect(() => {
-    // Basic auth check logic without causing hydration mismatches
-    if (!isLoggedIn || userRole !== "admin") {
-      router.replace("/");
-    } else {
-      setIsCheckingAuth(false);
+    // 1. Tunggu sampai loading selesai
+    if (!isLoading) {
+      // 2. Jika loading selesai dan ternyata tidak login ATAU bukan admin
+      if (!isLoggedIn || userRole !== "admin") {
+        router.replace("/");
+      }
     }
-  }, [isLoggedIn, userRole, router]);
+  }, [isLoggedIn, userRole, router, isLoading]);
 
+  
   // Close sidebar on route change for mobile
   useEffect(() => {
     if (isMobile) setSidebarOpen(false);
   }, [pathname, isMobile]);
-
-  if (isCheckingAuth) {
-    return null; // or a loading spinner
+  
+  if (isLoading || !isLoggedIn || userRole !== "admin") {
+    return (
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
+        <Hexagon className="h-10 w-10 text-primary animate-pulse" strokeWidth={2.5} />
+        <p className="text-sm text-muted-foreground animate-pulse">Verifying access...</p>
+      </div>
+    );
   }
+  
+  // if (isCheckingAuth) {
+  //   return null; // or a loading spinner
+  // }
 
   const initials = userName
     ?.split(" ")
