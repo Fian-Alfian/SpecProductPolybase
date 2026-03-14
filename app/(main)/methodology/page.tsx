@@ -18,7 +18,7 @@ const Methodology = () => (
           Our Methodology
         </motion.h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-          How we ensure the accuracy and reliability of every data point in the PolyBase catalog.
+          How we ensure the accuracy and reliability of every data point in the Dutabudi catalog.
         </p>
       </div>
     </section>

@@ -1,5 +1,5 @@
-import { Hexagon } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const footerSections = [
   {
@@ -42,8 +42,17 @@ const Footer = () => (
       <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
         <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 mb-4">
-            <Hexagon className="h-6 w-6 text-primary" strokeWidth={2.5} />
-            <span className="text-lg font-bold text-brand-navy">PolyBase</span>
+            <div className="relative h-9 w-9 overflow-hidden rounded-md">
+              <Image
+                src="/logoheader.png"
+                alt="PT Dutabudi Tulusrejo Logo"
+                width={36}
+                height={36}
+                className="object-contain transition-transform group-hover:scale-110"
+                priority
+              />
+            </div>
+            <span className="text-sm font-bold text-brand-navy">PT DUTABUDI TULUSREJO</span>
           </Link>
           <p className="text-sm text-muted-foreground">The global standard for plastic material data.</p>
         </div>
@@ -66,7 +75,7 @@ const Footer = () => (
         ))}
       </div>
       <div className="mt-10 pt-6 border-t border-border text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} PolyBase. All rights reserved.
+        © {new Date().getFullYear()} Dutabudi. All rights reserved.
       </div>
     </div>
   </footer>

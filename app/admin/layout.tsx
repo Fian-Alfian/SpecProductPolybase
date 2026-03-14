@@ -3,6 +3,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   LayoutDashboard,
   Database,
@@ -73,7 +74,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (isLoading || !isLoggedIn || userRole !== "admin") {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
-        <Hexagon className="h-10 w-10 text-primary animate-pulse" strokeWidth={2.5} />
+        <div className="relative h-9 w-9 overflow-hidden rounded-md">
+            <Image
+              src="/logoheader.png"
+              alt="PT Dutabudi Tulusrejo Logo"
+              width={36}
+              height={36}
+              className="object-contain transition-transform group-hover:scale-110"
+              priority
+            />
+          </div>
         <p className="text-sm text-muted-foreground animate-pulse">Verifying access...</p>
       </div>
     );
@@ -104,8 +114,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <>
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-4 h-14 border-b border-border shrink-0">
-        <Hexagon className="h-6 w-6 text-primary shrink-0" strokeWidth={2.5} />
-        <span className="text-lg font-bold tracking-tight text-foreground">PolyBase</span>
+        <div className="relative h-9 w-9 overflow-hidden rounded-md">
+            <Image
+              src="/logoheader.png"
+              alt="PT Dutabudi Tulusrejo Logo"
+              width={36}
+              height={36}
+              className="object-contain transition-transform group-hover:scale-110"
+              priority
+            />
+          </div>
+        <span className="text-lg font-bold tracking-tight text-foreground">PT Dutabudi</span>
         {isMobile && (
           <button onClick={() => setSidebarOpen(false)} className="ml-auto text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
@@ -192,7 +211,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Menu className="h-5 w-5" />
             </button>
             <Hexagon className="h-5 w-5 text-primary" strokeWidth={2.5} />
-            <span className="text-sm font-bold text-foreground">PolyBase Admin</span>
+            <span className="text-sm font-bold text-foreground">Dutabudi Admin</span>
           </div>
         )}
         {children}

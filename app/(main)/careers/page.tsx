@@ -16,7 +16,7 @@ const Careers = () => (
     <section className="bg-gradient-to-b from-muted to-background border-b border-border">
       <div className="section-container py-16 md:py-24 text-center">
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl md:text-5xl font-bold text-brand-navy mb-4">
-          Careers at PolyBase
+          Careers at Dutabudi
         </motion.h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
           Join a team building the global standard for engineering material data.

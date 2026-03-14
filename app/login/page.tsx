@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Hexagon, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -20,7 +21,7 @@ const Login = () => {
     e.preventDefault();
     const success = login(email, password);
     if (success) {
-      const isAdmin = email === "admin@polybase.com";
+      const isAdmin = email === "admin@dutabudi.com";
       toast({
         title: "Welcome back!",
         description: isAdmin ? "Logged in as Admin." : "Logged in as Member.",
@@ -43,8 +44,17 @@ const Login = () => {
         </div>
         <div className="relative z-10 text-primary-foreground max-w-md">
           <div className="flex items-center gap-3 mb-8">
-            <Hexagon className="h-10 w-10" strokeWidth={2.5} />
-            <span className="text-3xl font-bold tracking-tight">PolyBase</span>
+            <div className="relative h-9 w-9 overflow-hidden rounded-md">
+              <Image
+                src="/logoheader.png"
+                alt="PT Dutabudi Tulusrejo Logo"
+                width={36}
+                height={36}
+                className="object-contain transition-transform group-hover:scale-110"
+                priority
+              />
+            </div>
+            <span className="text-3xl font-bold tracking-tight">PT DUTABUDI TULUSREJO</span>
           </div>
           <h2 className="text-4xl font-bold leading-tight mb-6">The Global Standard for Plastic Material Data</h2>
           <p className="text-primary-foreground/80 text-lg leading-relaxed">Access 12,000+ polymer datasheets, simulation-ready material cards, and ISO-verified technical specifications.</p>
@@ -60,7 +70,7 @@ const Login = () => {
             <p className="text-xs text-primary-foreground/70">
               <strong>Demo credentials:</strong><br />
               Member: any email + any password<br />
-              Admin: admin@polybase.com / admin123
+              Admin: admin@dutabudi.com / admin123
             </p>
           </div>
         </div>
@@ -71,7 +81,7 @@ const Login = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-2 mb-10">
             <Hexagon className="h-8 w-8 text-primary" strokeWidth={2.5} />
-            <span className="text-2xl font-bold tracking-tight text-foreground">PolyBase</span>
+            <span className="text-2xl font-bold tracking-tight text-foreground">Dutabudi</span>
           </div>
 
           <h1 className="text-2xl font-bold text-foreground mb-2">{isSignUp ? "Create your account" : "Welcome back"}</h1>
@@ -110,7 +120,7 @@ const Login = () => {
           </form>
 
           <div className="mt-4 p-3 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground lg:hidden">
-            <strong>Demo:</strong> Member → any email/password · Admin → admin@polybase.com / admin123
+            <strong>Demo:</strong> Member → any email/password · Admin → admin@dutabudi.com / admin123
           </div>
 
           <div className="mt-6 text-center text-sm text-muted-foreground">

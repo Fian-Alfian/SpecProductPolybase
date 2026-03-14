@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Book, Code, Database, FlaskConical } from "lucide-react";
 
 const sections = [
-  { icon: Book, title: "Getting Started", desc: "Introduction to PolyBase, account setup, and navigation basics.", links: ["Quick Start Guide", "Account Setup", "Dashboard Overview"] },
+  { icon: Book, title: "Getting Started", desc: "Introduction to Dutabudi, account setup, and navigation basics.", links: ["Quick Start Guide", "Account Setup", "Dashboard Overview"] },
   { icon: Database, title: "Material Data", desc: "Understanding our data structure, verification methodology, and search tools.", links: ["Data Schema", "Search & Filters", "Property Definitions"] },
   { icon: Code, title: "API Integration", desc: "REST API endpoints, authentication, rate limits, and SDK guides.", links: ["Authentication", "Endpoints Reference", "Rate Limits"] },
   { icon: FlaskConical, title: "Simulation Export", desc: "Exporting material cards for CAE solvers and simulation environments.", links: ["ANSYS Export", "SolidWorks Export", "Siemens NX Export"] },
@@ -18,7 +18,7 @@ const Docs = () => (
           Documentation
         </motion.h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-          Technical documentation, API references, and integration guides for the PolyBase platform.
+          Technical documentation, API references, and integration guides for the Dutabudi platform.
         </p>
       </div>
     </section>

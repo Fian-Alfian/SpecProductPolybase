@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Hexagon, Sun, Moon } from "lucide-react";
 import { useComparison } from "@/context/ComparisonContext";
@@ -26,8 +27,17 @@ const Navbar = () => {
     <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       <div className="section-container flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2">
-          <Hexagon className="h-7 w-7 text-primary" strokeWidth={2.5} />
-          <span className="text-xl font-bold text-brand-navy tracking-tight">PolyBase</span>
+          <div className="relative h-9 w-9 overflow-hidden rounded-md">
+            <Image
+              src="/logoheader.png"
+              alt="PT Dutabudi Tulusrejo Logo"
+              width={36}
+              height={36}
+              className="object-contain transition-transform group-hover:scale-110"
+              priority
+            />
+          </div>
+          <span className="text-xl font-bold text-brand-navy tracking-tight">PT DUTABUDI TULUSREJO</span>
         </Link>
 
         {/* Desktop links */}

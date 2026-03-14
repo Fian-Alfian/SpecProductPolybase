@@ -25,11 +25,11 @@ interface UserRecord {
 }
 
 const initialUsers: UserRecord[] = [
-  { id: "USR-001", name: "Dr. Sarah Chen", email: "s.chen@polybase.com", role: "Admin", status: "Active", lastLogin: "2 min ago", materials: 245 },
-  { id: "USR-002", name: "James Rodriguez", email: "j.rodriguez@polybase.com", role: "Editor", status: "Active", lastLogin: "1h ago", materials: 128 },
+  { id: "USR-001", name: "Dr. Sarah Chen", email: "s.chen@dutabudi.com", role: "Admin", status: "Active", lastLogin: "2 min ago", materials: 245 },
+  { id: "USR-002", name: "James Rodriguez", email: "j.rodriguez@dutabudi.com", role: "Editor", status: "Active", lastLogin: "1h ago", materials: 128 },
   { id: "USR-003", name: "Emily Watson", email: "e.watson@basf.com", role: "Member", status: "Active", lastLogin: "3h ago", materials: 56 },
   { id: "USR-004", name: "Michael Park", email: "m.park@dupont.com", role: "Member", status: "Inactive", lastLogin: "2w ago", materials: 12 },
-  { id: "USR-005", name: "Lisa Tanaka", email: "l.tanaka@polybase.com", role: "Editor", status: "Active", lastLogin: "30 min ago", materials: 189 },
+  { id: "USR-005", name: "Lisa Tanaka", email: "l.tanaka@dutabudi.com", role: "Editor", status: "Active", lastLogin: "30 min ago", materials: 189 },
   { id: "USR-006", name: "Robert Kim", email: "r.kim@sabic.com", role: "Member", status: "Pending", lastLogin: "Never", materials: 0 },
   { id: "USR-007", name: "Anna Müller", email: "a.muller@covestro.com", role: "Member", status: "Active", lastLogin: "5h ago", materials: 34 },
 ];
@@ -313,7 +313,7 @@ export default function AdminUsersPage() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Invite User</DialogTitle>
-            <DialogDescription>Send an invitation email to join PolyBase.</DialogDescription>
+            <DialogDescription>Send an invitation email to join Dutabudi.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div className="space-y-1.5">

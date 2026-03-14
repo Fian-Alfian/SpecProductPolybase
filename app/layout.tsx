@@ -24,8 +24,9 @@ export default function RootLayout({
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>PolyBase - Material Insights</title>
-        <meta name="description" content="PolyBase Material Insights - Comprehensive polymer material database" />
+        <title>PT. Dutabudi Tulusrejo | Material Insights</title>
+        <link rel="icon" type="image/png" href="/logoheader.png"></link>
+        <meta name="description" content="PT Dutabudi Tulusrejo | Material Insights - Comprehensive polymer material database" />
       </head>
       <body>
         <QueryClientProvider client={queryClient}>

@@ -6,7 +6,7 @@ import { Switch } from "@/components/ui/switch";
 
 const cookieTypes = [
   { name: "Essential Cookies", desc: "Required for basic platform functionality including authentication and security. These cannot be disabled.", required: true },
-  { name: "Analytics Cookies", desc: "Help us understand how users interact with PolyBase so we can improve the experience.", required: false },
+  { name: "Analytics Cookies", desc: "Help us understand how users interact with Dutabudi so we can improve the experience.", required: false },
   { name: "Preference Cookies", desc: "Remember your settings such as theme preference and default search filters.", required: false },
 ];
 
@@ -17,7 +17,7 @@ const Cookies = () => (
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl md:text-5xl font-bold text-brand-navy mb-4">
           Cookie Settings
         </motion.h1>
-        <p className="text-muted-foreground max-w-2xl mx-auto">Manage your cookie preferences for the PolyBase platform.</p>
+        <p className="text-muted-foreground max-w-2xl mx-auto">Manage your cookie preferences for the Dutabudi platform.</p>
       </div>
     </section>
     <section className="section-container py-12 max-w-2xl mx-auto">

@@ -205,7 +205,7 @@ export default function AdminImportPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "polybase_import_template.csv";
+    a.download = "Dutabudi_import_template.csv";
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Template downloaded");

@@ -14,7 +14,7 @@ const Contact = () => (
           Contact Us
         </motion.h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-          Get in touch with the PolyBase team for partnerships, inquiries, or support.
+          Get in touch with the Dutabudi team for partnerships, inquiries, or support.
         </p>
       </div>
     </section>
@@ -46,9 +46,9 @@ const Contact = () => (
         </div>
         <div className="space-y-6">
           {[
-            { icon: Mail, title: "Email", value: "info@polybase.io" },
-            { icon: Phone, title: "Phone", value: "+49 30 1234 5678" },
-            { icon: MapPin, title: "Office", value: "Alexanderplatz 1, 10178 Berlin, Germany" },
+            { icon: Mail, title: "Email", value: "dbtr@dutabudi.com" },
+            { icon: Phone, title: "Phone", value: "+62-31-89821118" },
+            { icon: MapPin, title: "Office", value: "Jl. Raya Sidorejo No. 116 Krian Sidoarjo 61262 Indonesia" },
           ].map(item => (
             <div key={item.title} className="card-surface p-6 flex items-start gap-4">
               <item.icon className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />

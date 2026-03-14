@@ -41,7 +41,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let role: UserRole = "member";
     let name = email.split("@")[0];
 
-    if (email === "admin@polybase.com" && password === "admin123") {
+    if (email === "admin@dutabudi.com" && password === "admin123") {
       role = "admin";
       name = "Admin User";
     }

@@ -89,7 +89,7 @@ const ExportModal = ({ open, onOpenChange, filteredCount, selectedCount, totalCo
       if (pct >= 100) {
         clearInterval(timer);
         setExporting(false);
-        const filename = `polybase_export_${new Date().toISOString().slice(0, 10)}.${format}`;
+        const filename = `Dutabudi_export_${new Date().toISOString().slice(0, 10)}.${format}`;
         toast({ title: "Export Complete!", description: `${filename} is ready (${recordCount} records).` });
 
         // Ambil data dari materials.ts

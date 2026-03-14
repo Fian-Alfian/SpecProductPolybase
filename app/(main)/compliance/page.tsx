@@ -18,7 +18,7 @@ const Compliance = () => (
           Compliance & Standards
         </motion.h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-          PolyBase data is verified against international testing standards and regulatory frameworks.
+          Dutabudi data is verified against international testing standards and regulatory frameworks.
         </p>
       </div>
     </section>

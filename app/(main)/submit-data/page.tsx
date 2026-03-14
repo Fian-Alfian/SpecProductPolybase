@@ -27,7 +27,7 @@ const SubmitData = () => (
         {[
           { icon: Upload, title: "Upload Data Sheet", desc: "Submit manufacturer TDS/SDS documents for processing." },
           { icon: FileText, title: "Review & Verify", desc: "Our team validates data against ISO/ASTM standards." },
-          { icon: CheckCircle, title: "Published", desc: "Verified data is added to the PolyBase catalog." },
+          { icon: CheckCircle, title: "Published", desc: "Verified data is added to the Dutabudi catalog." },
         ].map((step, i) => (
           <motion.div key={step.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="card-surface p-6 text-center">
             <step.icon className="h-10 w-10 text-primary mx-auto mb-4" />
