@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, Suspense } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, X, Plus, Check, SlidersHorizontal, Lock, Filter } from "lucide-react";
@@ -18,6 +19,7 @@ const manufacturers = ["All Manufacturers", ...Array.from(new Set(materials.map(
 
 const CatalogContent = () => {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [densityRange] = useState<[number, number]>([0.5, 2.0]);
@@ -30,6 +32,12 @@ const CatalogContent = () => {
   // Auto-filter from URL query params
   useEffect(() => {
     const supplierParam = searchParams.get("manufacturer") || searchParams.get("supplier");
+      const categoryParam = searchParams.get("category");
+
+    if (categoryParam) {
+      setSelectedCategory(categoryParam);
+    }
+    
     if (supplierParam) {
       setIsLoading(true);
       setManufacturerFilter(supplierParam);
@@ -168,7 +176,19 @@ const CatalogContent = () => {
                   {categories.map((cat) => (
                     <button
                       key={cat}
-                      onClick={() => setSelectedCategory(cat)}
+                      onClick={() => {
+                        setSelectedCategory(cat);
+
+                        const params = new URLSearchParams(searchParams.toString());
+
+                        if (cat === "All") {
+                          params.delete("category");
+                        } else {
+                          params.set("category", cat);
+                        }
+
+                        router.push(`/catalog?${params.toString()}`);
+                      }}
                       className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
                         selectedCategory === cat
                           ? "bg-primary/10 text-primary font-medium"

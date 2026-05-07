@@ -393,7 +393,7 @@ export const materials: Material[] = [
     description: "Ingeo™ 3251D is a bio-based polylactic acid (PLA) designed for injection molding. Derived from renewable resources with excellent clarity.",
     applications: ["Food packaging", "Disposable cutlery", "3D printing", "Cosmetic containers"],
     keyFeatures: ["Bio-based", "Compostable", "Good Clarity"],
-    status: "Published",
+    status: "Draft",
     compliance: ["ISO 9001", "FDA Food Contact"],
     stiffness: 48, costScore: 82, heatResistance: 25, chemicalResistance: 40, impactResistance: 15,
     moldTempMin: 25, moldTempMax: 50, meltTempMin: 180, meltTempMax: 210, injectionPressure: "40 - 80 MPa", dryingTemp: 55, dryingTime: "4 hours",

@@ -9,6 +9,7 @@ import {
   Database,
   BarChart3,
   Users,
+  Factory,
   Upload,
   Settings,
   Hexagon,
@@ -28,6 +29,7 @@ const navSections = [
     items: [
       { href: "/admin/dashboard", icon: LayoutDashboard, label: "Dashboard" },
       { href: "/admin/materials", icon: Database, label: "Materials" },
+      { href: "/admin/suppliers", icon: Factory, label: "Suppliers" },
       { href: "/admin/analytics", icon: BarChart3, label: "Analytics" },
       { href: "/admin/users", icon: Users, label: "Users" },
     ],

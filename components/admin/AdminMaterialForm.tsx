@@ -349,9 +349,6 @@ export default function AdminMaterialForm() {
 
     setSavedStatus(status);
     setSuccessOpen(true);
-    setTimeout(() => {
-      router.push("/admin/materials");
-    }, 800);
   };
 
   const handleDrop = (e: React.DragEvent) => {

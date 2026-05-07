@@ -3,7 +3,7 @@
 import { useComparison } from "@/context/ComparisonContext";
 import { useComparisonHistory } from "@/context/ComparisonHistoryContext";
 import { useAuth } from "@/context/AuthContext";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { FileSpreadsheet, FileText, Eye, EyeOff, Plus, Lock, History, Trash2, RotateCcw, X, Save } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -250,7 +250,7 @@ const Comparison = () => {
                     </thead>
                     <tbody>
                       {Object.entries(groupedRows).map(([section, rows]) => (
-                        <>
+                        <Fragment key={section}>
                           <tr key={section}>
                             <td
                               colSpan={selectedMaterials.length + 1}
@@ -287,7 +287,7 @@ const Comparison = () => {
                               </tr>
                             );
                           })}
-                        </>
+                        </Fragment>
                       ))}
                       <tr>
                         <td className="sticky left-0 bg-card z-10"></td>

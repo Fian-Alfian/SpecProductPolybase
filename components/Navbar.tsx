@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react"; // Tambahkan useEffect
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Hexagon, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useComparison } from "@/context/ComparisonContext";
 import { useAuth } from "@/context/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,10 +18,16 @@ const navLinks = [
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false); // 1. Tambahkan state mounted
   const pathname = usePathname();
   const { selectedMaterials } = useComparison();
   const { theme, setTheme } = useTheme();
   const { isLoggedIn } = useAuth();
+
+  // 2. Gunakan useEffect untuk menandai bahwa komponen sudah di-mount di client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
@@ -68,7 +74,12 @@ const Navbar = () => {
             className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             aria-label="Toggle dark mode"
           >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {/* 3. Render ikon hanya jika sudah mounted */}
+            {mounted ? (
+              theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />
+            ) : (
+              <div className="h-5 w-5" /> // Placeholder agar layout tidak goyang
+            )}
           </button>
           {isLoggedIn ? (
             <UserAvatarMenu />
@@ -119,8 +130,15 @@ const Navbar = () => {
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 className="px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted flex items-center gap-2"
               >
-                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                {theme === "dark" ? "Light Mode" : "Dark Mode"}
+                {/* 4. Terapkan logika yang sama di mobile menu */}
+                {mounted ? (
+                  <>
+                    {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                    {theme === "dark" ? "Light Mode" : "Dark Mode"}
+                  </>
+                ) : (
+                  <div className="h-4 w-4" />
+                )}
               </button>
               {isLoggedIn ? (
                 <div className="px-4 py-3">

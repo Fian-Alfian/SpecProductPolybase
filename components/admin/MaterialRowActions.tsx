@@ -111,9 +111,9 @@ const MaterialRowActions = ({ material, onDuplicate, onDelete, onUpdate }: Props
           <DropdownMenuSeparator />
           <DisabledWrapper allowed={isAdmin}>
             <DropdownMenuItem
-              className="text-destructive focus:text-destructive"
+              className="text-red-500 focus:text-red-600"
               onClick={() => { if (isAdmin) setDeleteOpen(true); }}
-            >
+            > 
               <Trash2 className="h-3.5 w-3.5 mr-2" /> Delete
             </DropdownMenuItem>
           </DisabledWrapper>

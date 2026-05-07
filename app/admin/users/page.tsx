@@ -280,7 +280,7 @@ export default function AdminUsersPage() {
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               onClick={() => { setDeleteTarget(u); setDeleteOpen(true); }}
-                              className="gap-2 text-xs cursor-pointer text-destructive focus:text-destructive"
+                              className="gap-2 text-xs cursor-pointer text-red-500 focus:text-red-600"
                             >
                               <Trash2 className="h-3.5 w-3.5" /> Delete User
                             </DropdownMenuItem>

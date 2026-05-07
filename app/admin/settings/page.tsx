@@ -150,7 +150,7 @@ export default function AdminSettingsPage() {
               </Button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="outline" size="sm" className="gap-2 text-destructive hover:text-destructive">
+                  <Button variant="outline" size="sm" className="gap-2 text-red-500 hover:text-destructive">
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete Account
                   </Button>
